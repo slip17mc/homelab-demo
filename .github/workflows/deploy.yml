@@ -1,0 +1,34 @@
+name: deploy
+
+# Flujo: push a main -> tests -> dispara el deploy de Coolify.
+# Corre en un runner self-hosted DENTRO del devnode, así llega a la API de
+# Coolify (localhost:8000) sin exponer el panel de control a internet.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install deps
+        run: npm install
+
+      - name: Test
+        run: npm test
+
+      - name: Trigger Coolify deploy
+        run: |
+          curl --fail --silent --show-error \
+            "http://localhost:8000/api/v1/deploy?uuid=${{ secrets.COOLIFY_APP_UUID }}&force=false" \
+            -H "Authorization: Bearer ${{ secrets.COOLIFY_TOKEN }}"
