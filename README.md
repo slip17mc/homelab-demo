@@ -29,5 +29,5 @@ DATABASE_URL=postgres://user:pass@localhost:5432/demo npm start
 | `DATABASE_URL` | Cadena de conexión a Postgres (la inyecta Coolify desde la DB interna) |
 | `PORT` | Puerto de escucha (default `3000`) |
 
-> Parte del homelab de [@slip17mc](https://github.com/slip17mc). Receta completa del nodo en
-> el repo `homelab`.
+> Live en **https://demo.amadorh.dev**. Parte del homelab de
+> [@slip17mc](https://github.com/slip17mc). Receta completa del nodo en el repo `homelab`.

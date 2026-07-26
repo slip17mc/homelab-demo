@@ -24,6 +24,7 @@ function render({ count, host, now }) {
     <div>Visitas persistidas en Postgres</div>
     <div class="count">${count}</div>
     <div class="meta">
+      🚀 Actualizado con <code>git push</code> → GitHub Actions → Coolify<br>
       Servido por <code>${host}</code><br>
       Desplegado en el homelab vía Coolify + GitHub Actions<br>
       ${now}
